@@ -35,8 +35,7 @@ Lead Qualification
 ![Lead Qualification](https://github.com/aadilabs/whatsapp-ai-real-estate-bot/blob/main/Demo/05-Demo-Lead-Qualification.png?raw=true)
 Callback Confirmation
 
-"Callback Confirmation" (https://raw.githubusercontent.com/aadilabs/whatsapp-ai-real-estate-bot/main/Demo/06-Demo-Callback-Confirmation.png)
-
+![Callback Confirmation](https://github.com/aadilabs/whatsapp-ai-real-estate-bot/blob/main/Demo/06-Demo-Callback-Confirmation.png?raw=true)
 Automation Features
 
 - WhatsApp AI Responses
