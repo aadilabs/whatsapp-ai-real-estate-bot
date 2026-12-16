@@ -32,8 +32,7 @@ Customer Inquiry
 ![Customer Inquiry](https://github.com/aadilabs/whatsapp-ai-real-estate-bot/blob/main/Demo/04-Demo-Custumer-Inquiry.png?raw=true)
 Lead Qualification
 
-"Lead Qualification" (https://raw.githubusercontent.com/aadilabs/whatsapp-ai-real-estate-bot/main/Demo/05-Demo-Lead-Qualification.png)
-
+![Lead Qualification](https://github.com/aadilabs/whatsapp-ai-real-estate-bot/blob/main/Demo/05-Demo-Lead-Qualification.png?raw=true)
 Callback Confirmation
 
 "Callback Confirmation" (https://raw.githubusercontent.com/aadilabs/whatsapp-ai-real-estate-bot/main/Demo/06-Demo-Callback-Confirmation.png)
