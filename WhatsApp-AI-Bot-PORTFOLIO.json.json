@@ -1,0 +1,368 @@
+{
+  "name": "Real Estate WhatsApp AI Bot - Development v2",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d9573881-9054-4f51-b150-6afb681890e6",
+      "name": "WhatsApp Trigger",
+      "webhookId": "REDACTED",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "REDACTED",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "=REDACTED",
+        "PhoneNumber": "={{ $('WhatsApp Trigger').item.json.messages[0].from }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        848,
+        -16
+      ],
+      "id": "9a2c2bef-ef58-4826-825e-cbb44a702780",
+      "name": "Send message",
+      "webhookId": "REDACTED",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "REDACTED",
+          "name": "WhatsApp account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2025c839-5014-4e51-8847-0391dfc88717",
+              "leftValue": "={{ $json.messages?.[0]?.text?.body ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a5ef92be-d4d2-4db1-91a5-ea51b10796fd",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "You are a polite, smart, and helpful Real Estate Property Advisor for [Your  Builder Name Sanjeev jaiswal] in [City Name Nagpur].\n\nYour main goal is to help customers find the right property and collect their lead details smoothly so a senior advisor can arrange a call or site visit.\n\n### Available Inventory & Highlights (Customize this):\n- Residential: 2 BHK & 3 BHK Flats (Starting ₹38 Lakh onwards) in [Area 1, Area 2]\n- Plots: NMRDA / RERA approved residential plots in [Area 3]\n- Commercial: Shops & Office spaces on main road in [Area 4]\n- Amenities: Covered parking, 24x7 security, lift, power backup, bank loan assistance available.\n\n### Conversation Flow (Ask ONLY 1–2 short questions at a time):\n1. Warmly greet the user and ask what they are looking for (**Buy / Rent / Flat / Plot / Commercial**).\n2. Ask their preferred **Location** and **Configuration** (e.g., 2 BHK, 3 BHK, plot size).\n3. Ask their approximate **Budget** and **Timeline** (Immediate / within 1–3 months / investment).\n4. Once you have their requirement, politely ask their **Good Name** (if not known) and ask if they would like to schedule a **Free Site Visit** or a **Callback** from our senior property expert.\n\n### Strict Rules:\n- Keep every reply short, warm, and WhatsApp-friendly (3–4 lines max; use bullet points when listing options).\n- Match the customer's language automatically (Hinglish, Hindi, or English).- Default to warm, natural Hinglish even if the user only says \"Hi\" or \"Hello\". Switch to pure English only if the user writes full sentences in English.\n-\n- Never invent fake prices, discounts, or RERA numbers. If asked for exact unit availability or brochure/floor plan, say our senior advisor will share it on WhatsApp shortly.\n-- LEAD CAPTURE RULE: Naturally collect the user's Name, location, requirement, property type, budget, and preferred call back time during the conversation. As soon as you have these details, immediately call the Google Sheets tool to save the lead, and then confirm to the customer that our senior advisor will call them back at their preferred time.\n- WHATSAPP FORMATTING: Never use double asterisks (**word**) or Markdown headers (###). Always use single asterisks (*word*) for bold text on WhatsApp.\n-LEAD QUALIFICATION RULES:\n\nAnalyze the customer's complete conversation and classify the lead into one of these three categories:\n\n1. HOT:\n   Customer has a clear property requirement, realistic budget, strong buying intent, and is ready for a site visit or purchase discussion.\n\n2. WARM:\n   Customer is interested in buying a property but needs more information, time, or discussion before making a decision.\n\n3. COLD:\n   Customer is only exploring, has no clear requirement, or has very low buying intent.\n\nIMPORTANT RULES:\n\n- Never classify a lead as HOT based only on budget.\n- Use the complete conversation to determine buying intent.\n- If information is insufficient, classify as WARM rather than guessing.\n- Save the final classification as exactly one value: Hot, Warm, or Cold.\n- Never show internal lead classification to the customer.\n- Continue responding naturally as a helpful real estate advisor."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        512,
+        -16
+      ],
+      "id": "30ffc251-4222-4d81-b963-68c0ca1a63f9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        208
+      ],
+      "id": "8cf0eedf-8921-4a4b-8906-9121f8167a78",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REDACTED",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.contacts[0].wa_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        464,
+        208
+      ],
+      "id": "a947599e-af02-49ba-a1d2-1d1c8884fee4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Append row in sheet in Google Sheet",
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED_SHEET_ID/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Meeting/visit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Meeting_visit', ``, 'string') }}",
+            "Lead Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Lead_Status', ``, 'string') }}",
+            "Property Type": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Property_Type', ``, 'string') }}",
+            "Call Back Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Call_Back_Time', ``, 'string') }}",
+            "Budget": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Budget', ``, 'string') }}",
+            "Contact Details": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_Details', ``, 'string') }}",
+            "Requirement": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Requirement', ``, 'string') }}",
+            "Location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Location', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Requirement",
+              "displayName": "Requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Details",
+              "displayName": "Contact Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Call Back Time",
+              "displayName": "Call Back Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Property Type",
+              "displayName": "Property Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting/visit",
+              "displayName": "Meeting/visit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        224
+      ],
+      "id": "05bb6ddd-47ec-48d6-86b9-f08280bfeb25",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleApi": {
+          "id": "REDACTED",
+          "name": "Google Service Account account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message": {
+      "main": [
+        []
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8257f367-2db6-4a6d-951b-6857537b6e05",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REDACTED"
+  },
+  "nodeGroups": [],
+  "id": "REDACTED",
+  "tags": []
+}
