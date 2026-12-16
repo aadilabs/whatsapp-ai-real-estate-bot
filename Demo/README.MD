@@ -12,7 +12,7 @@ Demo Conversation
 
 The customer asks about purchasing a 2 BHK flat in Nagpur.
 
-"Customer Inquiry" (./04-Demo-Customer-Inquiry.png)
+"Customer Inquiry" (./04-Demo-Custumer-Inquiry.png)
 
 2. Lead Qualification
 
