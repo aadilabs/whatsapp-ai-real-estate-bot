@@ -29,8 +29,7 @@ Demo Screenshots
 
 Customer Inquiry
 
-"Customer Inquiry" (04-Demo-Custumer-Inquiry.png)
-
+![Customer Inquiry](https://github.com/aadilabs/whatsapp-ai-real-estate-bot/blob/main/Demo/04-Demo-Custumer-Inquiry.png?raw=true)
 Lead Qualification
 
 "Lead Qualification" (https://raw.githubusercontent.com/aadilabs/whatsapp-ai-real-estate-bot/main/Demo/05-Demo-Lead-Qualification.png)
